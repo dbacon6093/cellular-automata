@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cellular Automata Playground</title>
+<meta name="claude:search" content="A cellular automata playground. The field of cells stays pinned at the top while controls sit below. Tap to switch cells on, pick or edit a rule (Conway's Game of Life, Rule 30, Snowflake or your own), then play, step forward or back, and change the rule mid-run. Square or hexagon cells, twenty palettes that can show age, family, crowding or growth rings, flowing colors, competing teams, dice and mutate buttons, saved rules, a rhythm mode that makes the field a drum machine, breeding (pick a favorite of nine live rules to parent the next batch), and a switch that keeps the phone screen on.">
+<!-- Font: Rubik, copyright The Rubik Project Authors, SIL Open Font License 1.1 -->
+<style>
+/* Colors come from lab stains: crystal violet for "on" things, safranin pink for the one main action. */
+@font-face{font-family:Rubik;font-weight:400 600;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{color-scheme:light;--pink:#cf2b67;--bg:#fff;--ink:#22162f;--soft:#655773;--key:#efe8f5;--line:#d9cce4;--violet:#552b86;--onviolet:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1424;--ink:#f3ecf8;--soft:#b9a9c8;--key:#2e233b;--line:#45365a;--violet:#c9a4f4;--onviolet:#221132}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1424;--ink:#f3ecf8;--soft:#b9a9c8;--key:#2e233b;--line:#45365a;--violet:#c9a4f4;--onviolet:#221132}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Rubik,system-ui,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{border:0;border-radius:8px;background:var(--key);min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{filter:brightness(.88)}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--violet);color:var(--onviolet)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.field{position:relative;flex:none;height:min(100vw,48vh);height:min(100vw,48dvh);background:#0c0c10;display:grid;place-items:center;overflow:hidden}
+.shut .field{height:auto;flex:1}
+canvas{position:relative;display:block;box-shadow:0 0 0 1px #8886;touch-action:none;cursor:crosshair}
+.field video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.01}
+.score{position:absolute;left:0;right:0;bottom:0;height:6px;display:flex}
+.toast{position:absolute;left:50%;bottom:14px;translate:-50% 0;width:max-content;max-width:calc(100% - 24px);padding:9px 14px;border-radius:8px;background:#fff;color:#22162f;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.deck{display:flex;flex-direction:column;flex:1;min-height:0}
+.shut .deck{flex:none}
+.bar{flex:none;padding:0 10px}
+.stat{display:grid;grid-template-columns:7.4em 1fr 6em;align-items:center;gap:10px;height:40px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.stat>span:last-child{text-align:right}
+.stat label{display:flex;align-items:center;gap:8px}
+input[type=range]{flex:1;width:100%;height:40px;margin:0;accent-color:var(--violet)}
+.keys{display:grid;grid-template-columns:.85fr 1.2fr .85fr .85fr 1.12fr .85fr .9fr;gap:5px}
+.keys button{padding:7px 0 5px;min-height:54px;display:grid;justify-items:center;gap:2px;font-size:13px;line-height:1.2}
+.keys svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.keys svg .f{fill:currentColor;stroke:none}
+#play{background:var(--pink);color:#fff;font-weight:600}
+.keys button:disabled{opacity:.4;cursor:default}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);margin-top:8px;padding:0;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border-radius:0;padding:0;color:var(--soft);font-weight:500;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{background:none;color:var(--violet);border-bottom-color:var(--violet)}
+.panel{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 28px}
+.shut .panel{display:none}
+.brood{display:none;grid-template-columns:repeat(3,1fr);gap:4px;width:min(100%,var(--fh));aspect-ratio:1;padding:4px}
+.brood button{position:relative;padding:0;min-height:0;border-radius:4px;overflow:hidden;background:none;outline:1px solid #8886;outline-offset:0}
+.brood button.par{outline:3px solid var(--pink)}
+.brood canvas{width:100%;height:100%;image-rendering:pixelated;cursor:pointer;touch-action:manipulation;box-shadow:none}
+.brood span{position:absolute;left:0;bottom:0;background:var(--pink);color:#fff;font-size:13px;line-height:1;padding:4px 6px}
+.breed{display:none;padding:12px 14px 18px}
+.breed p{margin:0 0 10px}.breed .code1{color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.breed .go{background:var(--pink);color:#fff;font-weight:600;width:100%;min-height:50px;margin-bottom:8px}
+.breed .two{margin-bottom:8px}
+.breeding .field{height:auto;flex:1}
+.breeding .deck{flex:none}
+.breeding .deck>*{display:none}
+.breeding .deck>.breed{display:block}
+.breeding #cv,.breeding #score{display:none}
+.breeding .brood{display:grid}
+</style>
+<div id="app">
+  <h1 class="sr">Cellular Automata Playground</h1>
+  <div class="field" id="field">
+    <canvas id="cv" role="img" aria-label="Field of cells. Tap or drag to switch cells on or off."></canvas>
+    <div class="brood" id="brood" role="group" aria-label="Nine rules. The middle one is the parent."></div>
+    <div class="score" id="score" hidden aria-label="Share of cells per team"></div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <div class="deck">
+    <div class="bar stat"><span id="gen"></span><label><span id="speedlab">Speed</span> <input type="range" id="speed" min="1" max="20" value="8"></label><span id="count"></span></div>
+    <div class="bar keys">
+      <button id="back" disabled aria-label="Back one step"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M19 5v14L9 12z"/><path d="M6 5v14"/></svg>Back</button>
+      <button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" id="playicon" d="M7 4.5v15l12-7.5z"/></svg><span id="playtxt">Play</span></button>
+      <button id="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M5 5v14l10-7z"/><path d="M18 5v14"/></svg>Step</button>
+      <button id="dice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><g class="f"><circle cx="8.5" cy="8.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="15.5" cy="15.5" r="1.6"/></g></svg>Dice</button>
+      <button id="mutate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c0 6 10 6 10 12v6M17 3c0 6-10 6-10 12v6M8 6h8M8 18h8"/></svg>Mutate</button>
+      <button id="auto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/></svg>Auto</button>
+      <button id="undo" disabled aria-label="Undo rule change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11H9"/></svg>Undo</button>
+    </div>
+    <div class="bar tabs" role="tablist" id="tabs">
+      <button role="tab" id="t-rule" aria-controls="p-rule" aria-selected="true">Rule</button>
+      <button role="tab" id="t-beat" aria-controls="p-beat" aria-selected="false">Rhythm</button>
+      <button role="tab" id="t-cells" aria-controls="p-cells" aria-selected="false">Field</button>
+      <button role="tab" id="t-look" aria-controls="p-look" aria-selected="false">Colors</button>
+      <button role="tab" id="t-saved" aria-controls="p-saved" aria-selected="false">Saved</button>
+    </div>
+<style>
+.panel p{margin:0 0 14px;color:var(--soft);font-size:15px;max-width:60ch}
+.lab{display:block;font-weight:500;margin:0 0 6px}
+.panel p+.lab,.grp{margin-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+select,input[type=text]{width:100%;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.now{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 12px}
+.edit{display:grid;gap:16px}
+.nb{display:grid;grid-template-columns:repeat(3,48px);gap:5px}
+.nb button,.nb i{padding:0;min-height:48px;border-radius:5px}
+.nb i,.hexnb i{display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--soft)}
+.nb i{border:2px dashed var(--line)}
+.hexnb{display:grid;grid-template-columns:repeat(6,27px);column-gap:4px}
+.hexnb>*{grid-column:span 2;height:60px;padding:0;border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hexnb>*:first-child{grid-column:2/span 2}.hexnb>*:nth-child(6){grid-column:2/span 2}
+.hexnb>*:nth-child(n+3){margin-top:-11px}
+.nums{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:420px}
+.nums button{padding:0}
+.nums .dim{opacity:.35}
+.sw{display:inline-flex;align-items:center;gap:8px}
+.sw b{display:flex;border-radius:4px;overflow:hidden;outline:1px solid #0003}
+.sw i{width:9px;height:18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin:10px 0 14px;border-radius:8px;overflow:hidden}
+.seg button{border-radius:0}
+.pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:12px}
+.pals button{padding:5px 5px 6px;display:grid;gap:4px;font-size:14px;line-height:1.2}
+.pals i{height:24px;border-radius:4px;display:block}
+.sl{display:grid;grid-template-columns:6em 1fr;align-items:center;font-weight:500}
+.mix{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+input[type=color]{width:100%;height:46px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+.bgs input{width:58px;height:44px}
+.brush button{width:48px;height:48px;padding:0;border-radius:8px;border:4px solid var(--bg);outline:2px solid transparent}
+.brush button[aria-pressed=true]{outline-color:var(--ink)}
+.toggle{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;width:100%;padding:10px 14px;text-align:left}
+.toggle small{display:block;font-size:14px;color:var(--soft)}
+.toggle[aria-checked=true] .track{background:var(--violet)}
+.track{width:50px;height:30px;border-radius:15px;background:var(--soft);padding:3px;transition:background .15s}
+.track::after{content:"";display:block;width:24px;height:24px;border-radius:50%;background:var(--bg);transition:translate .15s}
+.toggle[aria-checked=true] .track::after{translate:20px 0}
+.fav{display:grid;grid-template-columns:1fr 46px;gap:6px;margin-top:8px}
+.fav button:first-child{text-align:left;overflow-wrap:anywhere;padding-block:8px;line-height:1.25}
+.fav small{display:block;color:var(--soft);font-size:14px}
+.fav button:last-child{padding:0;font-size:22px}
+.code{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+/* Wide or sideways screens: field on the left, controls on the right */
+@media (min-width:820px),(orientation:landscape) and (max-height:560px){
+  #app,#app.shut{flex-direction:row}
+  .field,.shut .field{flex:1;height:100%}
+  .deck,.shut .deck,.breeding .deck{flex:0 0 clamp(330px,34vw,420px);padding-top:8px}
+}
+</style>
+    <div class="breed" id="breed">
+      <p>Tap the one you like best. It becomes the parent of the next batch.</p>
+      <p class="code1" id="breedcode"></p>
+      <button class="go" id="bRun">Run the parent on the field</button>
+      <div class="two"><button id="bNew">New batch</button><button id="bPrev">Previous batch</button></div>
+      <div class="two"><button id="bSave">Save parent</button><button id="bClose">Close</button></div>
+      <div class="two" role="group" aria-label="How different the children are" style="margin:0"><button id="bLittle">Small changes</button><button id="bLot">Big changes</button></div>
+    </div>
+    <section class="panel" id="p-rule" role="tabpanel" aria-labelledby="t-rule">
+      <div class="two" role="group" aria-label="Cell shape" style="margin-bottom:10px">
+        <button id="tabSq" aria-pressed="true">Squares</button><button id="tabHex" aria-pressed="false">Hexagons</button>
+      </div>
+      <div class="now"><select id="rule" aria-label="Rule"></select><button id="fav">Save rule</button></div>
+      <button id="breedgo" style="width:100%;margin-bottom:12px">Breed new rules from this one</button>
+      <p id="desc"></p>
+      <div class="edit" id="edit">
+        <div><span class="lab">Neighbors that count</span><div id="nbgrid" role="group" aria-label="Neighbors that count"></div></div>
+        <div><span class="lab">An off cell turns on with this many neighbors on</span><div class="nums" id="birth"></div></div>
+        <div><span class="lab">An on cell stays on with this many neighbors on</span><div class="nums" id="survive"></div></div>
+      </div>
+    </section>
+    <section class="panel" id="p-beat" role="tabpanel" aria-labelledby="t-beat" hidden>
+      <button class="toggle" id="beat" role="switch" aria-checked="false"><span>Rhythm mode<small>Each row is a drum, and each column is a sixteenth note</small></span><span class="track"></span></button>
+      <div id="beatopts" hidden>
+        <div class="grp"><span class="lab">The rule changes the beat</span><div class="chips" id="evolve"></div></div>
+        <div class="grp chips"><button id="mybeat">Return to my beat</button><button id="groove">Starter beat</button></div>
+      </div>
+      <p style="margin:14px 0 0">Tap cells to write a beat, then press Play. The rule rewrites it as it plays. If it dies out or gets stuck, your beat starts over. Your big field waits for you while this is on.</p>
+    </section>
+    <section class="panel" id="p-cells" role="tabpanel" aria-labelledby="t-cells" hidden>
+      <div id="brush" hidden style="margin-bottom:18px"><span class="lab">Draw with team</span><div class="chips brush" id="brushbtns"></div></div>
+      <span class="lab">Start with</span>
+      <div class="chips"><button id="random">Random cells</button><button id="center">One center cell</button><button id="clear">Empty field</button></div>
+      <div class="grp" id="sizegrp"><span class="lab">Field size</span><div class="chips" id="size"></div></div>
+      <button class="toggle grp" id="awake" role="switch" aria-checked="false"><span>Keep screen on<small id="awakemsg">Stops your phone from going dark</small></span><span class="track"></span></button>
+    </section>
+    <section class="panel" id="p-look" role="tabpanel" aria-labelledby="t-look" hidden>
+      <div class="two"><button id="cSurprise">Surprise me</button><button id="cReset">Reset colors</button></div>
+      <div class="seg" role="group" aria-label="Color settings"><button id="cPal" aria-pressed="true">Palette</button><button id="cMove" aria-pressed="false">Behavior</button></div>
+      <div id="palbox">
+        <div class="pals" id="pals"></div>
+        <div id="mixer" hidden><span class="lab">Your four colors, first to last</span><div class="mix" id="mix"></div></div>
+        <label class="sl"><span>Hue</span><input type="range" id="hue" min="0" max="360"></label>
+        <label class="sl"><span>Vividness</span><input type="range" id="sat" min="0" max="200"></label>
+        <div class="two" style="margin-top:8px"><button id="rev" aria-pressed="false">Reverse order</button></div>
+        <div class="grp"><span class="lab">Background</span><div class="chips bgs"><div class="chips" id="bgs"></div><input type="color" id="bgpick" aria-label="Pick any background color"></div></div>
+      </div>
+      <div id="movebox" hidden>
+        <span class="lab">Color shows</span><div class="chips" id="mode"></div>
+        <p id="modetip" style="margin:10px 0 0"></p>
+        <div class="grp" id="teamgrp"><span class="lab">Number of teams</span><div class="chips" id="teams"></div></div>
+        <div class="grp" id="flowgrp"><span class="lab">Color flow (moves even when paused)</span><div class="chips" id="flow"></div></div>
+        <label class="sl grp" id="spreadgrp"><span>Color bands</span><input type="range" id="spread" min="-20" max="30"></label>
+        <div class="grp" id="loopgrp"><span class="lab">When a cell reaches the last color</span><div class="chips" id="loop"></div></div>
+        <div class="grp"><span class="lab">Fading trails</span><div class="chips" id="trails"></div></div>
+      </div>
+    </section>
+    <section class="panel" id="p-saved" role="tabpanel" aria-labelledby="t-saved" hidden>
+      <div id="favlist"></div>
+      <div class="grp"><label class="lab" for="code">Rule code</label>
+      <div class="code"><input id="code" type="text" placeholder="B3/S23" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="load">Load</button><button id="copy">Copy</button></div></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var rnd = function(n){ return Math.floor(Math.random() * n); };
+  var clamp = function(v, a, b){ return Math.max(a, Math.min(b, v)); };
+
+  // ---- Field state ----
+  // Per cell: age, trail left, color when it died, team, step it was born, recent activity, family color, live neighbors
+  var steps = []; // earlier generations, newest last, for the Back button
+  var N = 81, R = 81, cells, ages, trail, gCol, spec, born, heat, fam, crowd;
+  function allocAll(){ var n = N*R; steps = []; cells = new Uint8Array(n); ages = new Uint16Array(n); trail = new Uint8Array(n); gCol = new Uint8Array(n); spec = new Uint8Array(n); born = new Uint16Array(n); heat = new Uint8Array(n); fam = new Uint8Array(n); crowd = new Uint8Array(n); }
+  allocAll();
+  var gen = 0, timer = null, playing = false, speed = 8;
+  var trailLen = 6, K = 0, brushSp = 1; // K = number of teams (0 means team colors are off)
+  var SPC = [[255,90,70],[70,170,255],[110,225,110],[255,205,60]], scnt = [0,0,0,0,0];
+
+  for (var sb = 0; sb < 4; sb++) $('score').appendChild(document.createElement('span'));
+
+  // ---- Neighbors ----
+  var ALL8 = [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]];
+  // Hex neighbors as axial directions: E, NE, NW, W, SW, SE. Odd rows sit half a cell to the right.
+  var ALL6 = [[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+  var hex = false;
+  function ALLN(){ return hex ? ALL6 : ALL8; }
+  function same(p, q){ return p[0] === q[0] && p[1] === q[1]; }
+  function hexRows(n){ return 2 * Math.round(n * 1.1547 / 2); } // always even, so the edges wrap cleanly
+  // Turn a neighbor direction into a column/row step for a row of the given parity.
+  function conv(par){ return function(p){ if (!hex) return p; var t = par + p[1]; return [p[0] + (t - (t & 1)) / 2, p[1]]; }; }
+
+  // ---- Rules ----
+  // "life" rules use birth/survive counts and the edges wrap. "elem" rules are 1D (Wolfram numbering):
+  // each new row is made from the row above. Keep the order: saved page state stores the index.
+  var SQRULES = [
+    {label:"Conway's Game of Life", type:'life', B:[3], S:[2,3], desc:'The classic. Simple shapes blink, crawl and collide.'},
+    {label:'HighLife', type:'life', B:[3,6], S:[2,3], desc:'Like Life, but it has a small pattern that copies itself.'},
+    {label:'Seeds', type:'life', B:[2], S:[], desc:'Every cell lasts one step. Explosive and chaotic.'},
+    {label:'Day and Night', type:'life', B:[3,6,7,8], S:[3,4,6,7,8], desc:'Works the same if you swap on and off.'},
+    {label:'Maze', type:'life', B:[3], S:[1,2,3,4,5], desc:'Random cells grow into maze-like walls.'},
+    {label:'Replicator', type:'life', B:[1,3,5,7], S:[1,3,5,7], desc:'Any small shape copies itself over and over.'},
+    {label:'Custom rule', type:'life', custom:true, nb:ALL8.slice(), B:[3], S:[2,3], desc:''},
+    {label:'Rule 30 (one row at a time)', type:'elem', num:30, desc:'Each cell looks at the three cells above it. A simple rule with a random-looking result.'},
+    {label:'Rule 90 (one row at a time)', type:'elem', num:90, desc:'A cell is on if exactly one of its upper left and upper right neighbors is on. One cell draws a triangle fractal.'},
+    {label:'Rule 110 (one row at a time)', type:'elem', num:110, desc:'Famous for being complex enough to compute anything.'},
+    {label:'Rule 184 (one row at a time)', type:'elem', num:184, desc:'On cells act like cars that move ahead when the space in front is free: a traffic model.'}
+  ];
+  var HXRULES = [
+    {label:'Hex Life', type:'life', B:[2], S:[3,4], desc:'A version of Life for hexagons. Start with random cells and watch what settles.'},
+    {label:'Snowflake', type:'life', B:[1], S:[0,1,2,3,4,5,6], desc:'Nothing ever turns off. Start with one center cell to grow a six-sided snowflake.'},
+    {label:'Hex Seeds', type:'life', B:[2], S:[], desc:'Every cell lasts one step. Explosive and chaotic.'},
+    {label:'Hex Replicator', type:'life', B:[1,3,5], S:[1,3,5], desc:'Any small shape copies itself over and over.'},
+    {label:'Custom rule', type:'life', custom:true, nb:ALL6.slice(), B:[2], S:[3,4], desc:''}
+  ];
+  var SQC = SQRULES.find(function(r){ return r.custom; }), HXC = HXRULES.find(function(r){ return r.custom; });
+  var RULES = SQRULES, cur = 0;
+  function rule(){ return RULES[cur]; }
+  function customRule(){ return hex ? HXC : SQC; }
+  function is1D(){ return rule().type === 'elem'; }
+  function nbOf(r){ return r.nb || ALLN(); }
+
+  // ---- Colors ----
+  // A palette is a list of color stops. "loop" palettes join up end to start; the others run there and back.
+  var PALS = {
+    fire:    {n:'Fire', c:['#fff5b4','#ffaa28','#dc3c14','#78141e']},
+    ocean:   {n:'Ocean', c:['#d2ffff','#32d2eb','#236ee1','#5537aa']},
+    rainbow: {n:'Rainbow', loop:true, c:['#f24b36','#f2d336','#56f236','#36f2c4','#3682f2','#9836f2','#f236ae']},
+    sunset:  {n:'Sunset', c:['#ffe29a','#ff9a5a','#f0487f','#5b2a86']},
+    aurora:  {n:'Aurora', c:['#e2ffd0','#4ff0a0','#1fa3b8','#7a3fd0']},
+    neon:    {n:'Neon', loop:true, c:['#ff2bd6','#7a2bff','#1ee7ff','#3cff6b','#f6ff2b']},
+    candy:   {n:'Candy', c:['#ffffff','#ff9fd0','#ff4f8f','#8be0ff']},
+    arcade:  {n:'Arcade', c:['#ffe95c','#ff5c8a','#a13dff','#22c3ff']},
+    galaxy:  {n:'Galaxy', c:['#fff2fb','#d58cff','#6a4dff','#1f2f9e']},
+    berry:   {n:'Berry', c:['#ffd3e2','#f0457e','#a01a6b','#4d1b6e']},
+    lava:    {n:'Lava', c:['#ffffff','#ffd84a','#ff5a1f','#c40f2e']},
+    autumn:  {n:'Autumn', c:['#f7d774','#e08b2e','#b5452a','#6f7a35']},
+    gold:    {n:'Gold', c:['#fff8d6','#ffd75e','#c98f1c','#75501a']},
+    meadow:  {n:'Meadow', c:['#f4ff9e','#9be24a','#2fa84f','#1b6a63']},
+    peacock: {n:'Peacock', c:['#d9ff6a','#19c9a3','#1177c9','#4a2fa8']},
+    ice:     {n:'Ice', c:['#ffffff','#bfe9ff','#6fb7f2','#4a6fc4']},
+    pastel:  {n:'Pastel', loop:true, c:['#ffb8c9','#ffdfae','#f6f7ae','#b9f0c5','#b5dcff','#d8c2ff']},
+    primary: {n:'Primary', loop:true, c:['#ff5a46','#46aaff','#6ee16e','#ffcd3c']},
+    plain:   {n:'Plain', c:[]},
+    custom:  {n:'My colors', c:null}
+  };
+  var BGS = [['#0c0c10','Black'],['#0a1638','Navy'],['#2a0d33','Plum'],['#07261f','Forest'],['#faf0dc','Paper'],['#ffffff','White']];
+  var LOOK0 = {pal:'fire', mode:'age', k:0, bg:'#0c0c10', hue:0, sat:100, rev:false, flow:0, spread:0, loop:false, mix:null};
+  var look = Object.assign({}, LOOK0), LUT = null, isLoop = false, bandV = 1, phase = 0, lastK = 3;
+  function hexc(h){ return [1,3,5].map(function(i){ return parseInt(h.substr(i, 2), 16); }); }
+  function tohex(c){ return '#' + c.map(function(v){ return ('0' + Math.round(clamp(v, 0, 255)).toString(16)).slice(-2); }).join(''); }
+  function mixc(a, b, t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+  function rgbs(c){ return 'rgb(' + c.map(Math.round).join(',') + ')'; }
+  function lum(c){ return c[0]*0.3 + c[1]*0.59 + c[2]*0.11; }
+  function pix(c){ return (255 << 24 | Math.round(c[2]) << 16 | Math.round(c[1]) << 8 | Math.round(c[0])) >>> 0; } // one screen pixel
+  function bgRGB(){ return hexc(look.bg); }
+  function ink(){ return lum(bgRGB()) > 128 ? [20,14,28] : [255,255,255]; }
+  // The Hue and Vividness sliders.
+  function tweak(c){
+    if (!look.hue && look.sat === 100) return c;
+    var r = c[0]/255, g = c[1]/255, b = c[2]/255, mx = Math.max(r,g,b), mn = Math.min(r,g,b), d = mx - mn, l = (mx + mn)/2;
+    var h = !d ? 0 : mx === r ? ((g-b)/d + 6) % 6 : mx === g ? (b-r)/d + 2 : (r-g)/d + 4;
+    var st = !d ? 0 : d / (1 - Math.abs(2*l - 1)); st = Math.min(1, st * look.sat / 100); h = (h*60 + look.hue) % 360;
+    var a = st * Math.min(l, 1 - l);
+    return [0,8,4].map(function(n){ var k = (n + h/30) % 12; return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); });
+  }
+  function stops(name){
+    var c = name === 'plain' ? [ink()] : (name === 'custom' ? look.mix || PALS.fire.c : PALS[name].c).map(hexc).map(tweak);
+    return look.rev ? c.slice().reverse() : c;
+  }
+  function loops(name){ return !!PALS[name].loop; }
+  // Color at position t (0 to 1) along a palette.
+  function sample(st, t, loop){
+    if (st.length < 2) return st[0];
+    var q = t * (loop ? st.length : st.length - 1), i = Math.min(Math.floor(q), loop ? st.length - 1 : st.length - 2);
+    return mixc(st[i], st[(i+1) % st.length], q - i);
+  }
+  // Nudge a color until it can be told apart from the background.
+  function visible(c){ var b = lum(bgRGB()), need = b > 128 ? 60 : 28, n = 0; while (Math.abs(lum(c) - b) < need && n++ < 12) c = mixc(c, ink(), 0.12); return c; }
+  function buildLUT(){
+    LUT = {live: [], sLive: [], live32: new Uint32Array(256), ghost32: new Uint32Array(2048), sLive32: new Uint32Array(32), sGhost32: new Uint32Array(32)};
+    var bg = bgRGB(), a, l, c, st = stops(look.pal), lp = loops(look.pal);
+    isLoop = lp; bandV = Math.pow(2, look.spread / 10);
+    if (K) for (var s = 0; s < 4; s++){
+      SPC[s] = visible(st.length >= 4 ? st[s] : sample([ink(), mixc(ink(), bg, 0.7)], s/3, false));
+      LUT.sLive.push([]); $('score').children[s].style.background = rgbs(SPC[s]);
+      for (a = 0; a < 8; a++){
+        c = mixc(SPC[s], ink(), Math.max(0, 0.5 - a*0.1)); LUT.sLive[s].push(rgbs(c)); LUT.sLive32[s*8 + a] = pix(c);
+        LUT.sGhost32[s*8 + a] = pix(mixc(bg, SPC[s], (a+1)/8 * 0.6));
+      }
+    }
+    // 256 colors around a circle, so the flow setting only has to turn the circle
+    for (a = 0; a < 256; a++){
+      c = visible(sample(st, lp ? a/256 : a < 128 ? a/128 : 2 - a/128, lp)); LUT.live.push(rgbs(c)); LUT.live32[a] = pix(c);
+      for (l = 0; l < 8; l++) LUT.ghost32[a*8 + l] = pix(mixc(bg, c, (l+1)/8 * 0.6));
+    }
+    $('field').style.background = rgbs(bg);
+  }
+  // Where on that circle a cell sits, by what color is set to show.
+  function ageSpot(age){
+    var lp = isLoop, t = (age - 1) / 40 * bandV;
+    return (lp ? t * 156 : (look.loop ? t : Math.min(t, 1)) * 128) & 255;
+  }
+  function spot(i){
+    var m = look.mode, half = isLoop ? 255 : 128, x, y;
+    if (m === 'age') return ageSpot(Math.max(1, ages[i]));
+    if (m === 'family') return fam[i];
+    if (m === 'rings') return (born[i] / 40 * bandV * half) & 255;
+    if (m === 'crowd') return (crowd[i] / ALLN().length * bandV * half) & 255;
+    if (m === 'heat') return (heat[i] / 255 * bandV * half) & 255;
+    x = (i % N + 0.5) / N - 0.5; y = (Math.floor(i / N) + 0.5) / R - 0.5;
+    return (Math.sqrt(x*x + y*y) / 0.71 * bandV * half) & 255;
+  }
+  // How many live neighbors every cell has, added up one neighbor direction at a time.
+  function countInto(out, nb){
+    var o = [nb.map(conv(0)), nb.map(conv(1))], x;
+    out.fill(0);
+    for (var y = 0; y < R; y++) for (var k = 0; k < nb.length; k++){
+      var d = o[hex ? y & 1 : 0][k], dx = d[0], to = y*N, from = ((y + d[1] + R) % R)*N + dx, lo = Math.max(0, -dx), hi = Math.min(N, N - dx);
+      for (x = 0; x < lo; x++) out[to + x] += cells[from + x + N];
+      for (x = lo; x < hi; x++) out[to + x] += cells[from + x];
+      for (x = hi; x < N; x++) out[to + x] += cells[from + x - N];
+    }
+  }
+  function countCrowd(){ countInto(crowd, ALLN()); }
+  function colorOf(i){
+    if (K) return LUT.sLive[clamp(spec[i], 1, K) - 1][clamp(ages[i] - 1, 0, 7)];
+    return LUT.live[(spot(i) + phase) & 255];
+  }
+  // Families: a newborn takes the average color of its parents, plus a small random drift.
+  var COS = [], SIN = []; for (var ang = 0; ang < 256; ang++){ COS.push(Math.cos(ang * Math.PI / 128)); SIN.push(Math.sin(ang * Math.PI / 128)); }
+  var fx = 0, fy = 0;
+  function addParent(j){ fx += COS[fam[j]]; fy += SIN[fam[j]]; }
+  function blend(){ var v = Math.abs(fx) + Math.abs(fy) < 1e-6 ? rnd(256) : Math.atan2(fy, fx) * 128 / Math.PI + rnd(9) - 4; fx = fy = 0; return Math.round(v) & 255; }
+
+  // ---- Teams: a newborn cell takes the most common team among its live neighbors ----
+  function randSp(){ return 1 + rnd(K); }
+  function countSp(i){ scnt[clamp(spec[i], 1, K)]++; }
+  function pickSp(){
+    var best = 0, ties = [], q;
+    for (q = 1; q <= K; q++){
+      if (scnt[q] > best){ best = scnt[q]; ties = [q]; } else if (scnt[q] === best && best > 0) ties.push(q);
+    }
+    scnt.fill(0);
+    return ties.length ? ties[rnd(ties.length)] : randSp();
+  }
+  function syncAges(){
+    var tint = Array.from({length: 100}, function(){ return rnd(256); }); // families start out as patches
+    for (var i = 0; i < N*R; i++){ ages[i] = cells[i] ? 1 : 0; trail[i] = 0; heat[i] = 0; born[i] = gen; fam[i] = tint[Math.floor(Math.floor(i/N) / R * 10) * 10 + Math.floor(i%N / N * 10)]; if (K && cells[i] && !spec[i]) spec[i] = randSp(); } }
+
+  // ---- Drawing ----
+  var cv = $('cv'), ctx = cv.getContext('2d');
+  var cs = 10, hw = 10, hs = 5.8, CW = 300, CH = 300; // square size, hex width and radius, canvas size
+  var buf = document.createElement('canvas'), bctx = buf.getContext('2d'), img = null, px = null; // the picture, as raw pixels
+  var hmap = null, hkey = '', col32 = null; // which hexagon each pixel belongs to
+  // Work out once, when the size changes, which hexagon every pixel falls in. Drawing is then a plain color lookup.
+  function mapHex(){
+    var W = cv.width, H = cv.height, key = [W, H, N, R, hw >= 7].join();
+    if (key === hkey) return;
+    hkey = key; hmap = new Uint16Array(W*H); img = ctx.createImageData(W, H); px = new Uint32Array(img.data.buffer);
+    var q = CW / W, edge = hw >= 7 ? hw / 2 * 0.92 : hw, none = N*R, line = N*R + 1;
+    for (var j = 0, i = 0; j < H; j++){
+      var py = (j + .5) * q, r0 = Math.floor((py - hs) / (1.5 * hs)), dy0 = Math.abs(py - hs - 1.5*hs*r0), dy1 = Math.abs(1.5*hs - dy0), s0 = (r0 & 1) * .5, s1 = .5 - s0;
+      for (var k = 0; k < W; k++, i++){
+        var x = (k + .5) * q / hw - .5, a = Math.round(x - s0), b = Math.round(x - s1), ax = Math.abs(x - s0 - a) * hw, bx = Math.abs(x - s1 - b) * hw;
+        var up = ax*ax + dy0*dy0 <= bx*bx + dy1*dy1, c = up ? a : b, y = up ? r0 : r0 + 1, dx = up ? ax : bx, dy = up ? dy0 : dy1;
+        var far = Math.max(dx, dx * .5 + dy * .866);
+        hmap[i] = c < 0 || y < 0 || c >= N || y >= R || far > hw * .5 + q ? none : far > edge ? line : y*N + c;
+      }
+    }
+  }
+  function layout(){
+    var f = $('field'), w = f.clientWidth, h = f.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (w < 20 || h < 20) return;
+    f.style.setProperty('--fh', h + 'px');
+    if (rhythm){ CW = Math.min(w, 1100); cs = (CW - GUT) / N; ch = Math.min((h - 8) / R, cs * 1.8); CH = ch * R; }
+    else if (hex){
+      hs = Math.min(w / ((N + 0.5) * Math.sqrt(3)), h / (1.5 * R + 0.5)); hw = hs * Math.sqrt(3);
+      CW = hw * (N + 0.5); CH = hs * (1.5 * R + 0.5);
+    } else { CW = CH = Math.floor(Math.min(w, h)); cs = CW / N; }
+    cv.style.width = CW + 'px'; cv.style.height = CH + 'px';
+    var plain = !hex || rhythm;
+    if (!plain) dpr = Math.min(Math.max(dpr, 2), Math.sqrt(1.3e6 / (CW * CH))); // enough pixels for smooth edges, few enough to stay quick
+    cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (plain){ hkey = ''; hmap = null; buf.width = N; buf.height = R; img = bctx.createImageData(N, R); px = new Uint32Array(img.data.buffer); }
+    else mapHex();
+    render();
+  }
+  // The drum grid: names on the left, a shaded block per beat, and a bright column where the music is.
+  function drawBeat(){
+    var x, y, i, bg = bgRGB(), ik = ink(), light = ik[0] < 128, shade = [.1,.18,.4].map(function(t){ return rgbs(mixc(bg, ik, t)); });
+    ctx.fillStyle = rgbs(bg); ctx.fillRect(0, 0, CW, CH);
+    if (look.mode === 'crowd') countCrowd();
+    ctx.font = '500 13px Rubik,system-ui,sans-serif'; ctx.textBaseline = 'middle';
+    for (y = 0; y < R; y++){
+      ctx.fillStyle = rgbs(mixc(bg, ik, .88)); ctx.fillText(DRUMS[y], 8, (y + .5) * ch);
+      for (x = 0; x < N; x++){
+        i = y*N + x; ctx.fillStyle = shade[x === head ? 2 : x & 4 ? 0 : 1];
+        if (cells[i]) ctx.fillStyle = x === head ? (light ? '#cf2b67' : '#fff') : colorOf(i);
+        ctx.fillRect(GUT + x*cs + 1, y*ch + 1, cs - 2, ch - 2);
+      }
+    }
+    if (K){ var cnt = [0,0,0,0], n = 0; for (i = 0; i < N*R; i++) if (cells[i]){ n++; cnt[clamp(spec[i], 1, K) - 1]++; }
+      for (i = 0; i < 4; i++) $('score').children[i].style.width = (i < K && n ? cnt[i] / n * 100 : 0) + '%'; }
+    say('gen', 'Step ' + gen); say('count', bpm + ' bpm'); $('back').disabled = !steps.length;
+  }
+  // Ask for a redraw. However many things ask, the field is drawn once per screen refresh.
+  var asked = false;
+  function draw(){ if (!asked){ asked = true; requestAnimationFrame(render); } }
+  function say(id, t){ var e = $(id); if (e.textContent !== t) e.textContent = t; }
+  function render(){
+    asked = false;
+    if (rhythm){ drawBeat(); return; }
+    if (!px) return;
+    var n = 0, i, all = N*R, cnt = [0,0,0,0], bg = pix(bgRGB()), out = px;
+    if (look.mode === 'crowd') countCrowd();
+    if (hex){ if (!col32 || col32.length !== all + 2) col32 = new Uint32Array(all + 2); out = col32; out[all] = bg; out[all + 1] = pix(mixc(bgRGB(), ink(), .1)); }
+    else bg = 0; // see-through, so the grid lines show
+    var ph = Math.floor(phase);
+    for (i = 0; i < all; i++){
+      var c = bg, sp = K ? clamp(spec[i], 1, K) - 1 : 0;
+      if (cells[i]){ n++; cnt[sp]++; c = K ? LUT.sLive32[sp*8 + clamp(ages[i] - 1, 0, 7)] : LUT.live32[(spot(i) + ph) & 255]; }
+      else if (trail[i]){
+        var lv = Math.min(7, Math.floor(trail[i] * 8 / (trailLen + 1)));
+        c = K ? LUT.sGhost32[sp*8 + lv] : LUT.ghost32[((gCol[i] + ph) & 255) * 8 + lv];
+      }
+      out[i] = c;
+    }
+    if (hex){
+      for (i = 0; i < px.length; i++) px[i] = col32[hmap[i]];
+      ctx.putImageData(img, 0, 0);
+    } else {
+      ctx.fillStyle = rgbs(bgRGB()); ctx.fillRect(0, 0, CW, CH);
+      if (cs >= 7){
+        ctx.strokeStyle = rgbs(mixc(bgRGB(), ink(), .08)); ctx.lineWidth = 1; ctx.beginPath();
+        for (i = 0; i <= N; i++){ ctx.moveTo(i*cs + .5, 0); ctx.lineTo(i*cs + .5, CH); ctx.moveTo(0, i*cs + .5); ctx.lineTo(CW, i*cs + .5); }
+        ctx.stroke();
+      }
+      bctx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(buf, 0, 0, CW, CH);
+    }
+    if (K) for (i = 0; i < 4; i++) $('score').children[i].style.width = (i < K && n ? cnt[i] / n * 100 : 0) + '%';
+    say('gen', (is1D() ? 'Row ' : 'Step ') + gen); say('count', n + ' on'); $('back').disabled = !steps.length;
+  }
+
+  // ---- Simulation ----
+  var near = null;
+  function step2D(r){
+    var next = new Uint8Array(N*R), nSp = K ? new Uint8Array(N*R) : null, offs = [nbOf(r).map(conv(0)), nbOf(r).map(conv(1))];
+    var kids = [], Bk = [], Sk = []; for (var q = 0; q <= 8; q++){ Bk[q] = r.B.indexOf(q) >= 0 ? 1 : 0; Sk[q] = r.S.indexOf(q) >= 0 ? 1 : 0; }
+    if (!near || near.length !== N*R) near = new Uint8Array(N*R);
+    countInto(near, nbOf(r)); if (look.mode === 'crowd') countCrowd();
+    for (var y = 0; y < R; y++) for (var x = 0; x < N; x++){
+      var id = y*N + x, o = offs[hex ? y & 1 : 0], c = near[id], k;
+      var on = next[id] = cells[id] ? Sk[c] : Bk[c];
+      if (K){
+        nSp[id] = spec[id];
+        if (on && !cells[id]){
+          for (k = 0; k < o.length; k++){ var j = ((y+o[k][1]+R)%R)*N + (x+o[k][0]+N)%N; if (cells[j]) countSp(j); }
+          nSp[id] = pickSp();
+        }
+      }
+      if (look.mode === 'family' && on && !cells[id]){
+        for (k = 0; k < o.length; k++){ var f = ((y+o[k][1]+R)%R)*N + (x+o[k][0]+N)%N; if (cells[f]) addParent(f); }
+        kids.push(id, blend());
+      }
+    }
+    if (K) spec = nSp;
+    for (var i = 0; i < N*R; i++){
+      heat[i] = next[i] !== cells[i] ? Math.min(255, heat[i] + 48) : heat[i] * 0.93;
+      if (next[i]){ if (!cells[i]) born[i] = gen + 1; ages[i] = cells[i] ? Math.min(ages[i] + 1, 65535) : 1; trail[i] = 0; }
+      else if (cells[i]){ gCol[i] = spot(i); ages[i] = 0; trail[i] = trailLen; }
+      else if (trail[i] > 0) trail[i]--;
+    }
+    for (var q2 = 0; q2 < kids.length; q2 += 2) fam[kids[q2]] = kids[q2+1];
+    cells = next; gen++;
+  }
+  function step1D(r){
+    if (gen >= R - 1) return false;
+    var base = gen*N, to = base + N;
+    for (var k = 0; k < to; k++) if (cells[k] && ages[k] < 65535) ages[k]++;
+    for (var x = 0; x < N; x++){
+      var up = [base + (x+N-1)%N, base + x, base + (x+1)%N];
+      var v = (r.num >> (cells[up[0]]*4 + cells[up[1]]*2 + cells[up[2]])) & 1;
+      cells[to + x] = v; ages[to + x] = v; born[to + x] = gen + 1;
+      if (v){ up.forEach(function(j){ if (cells[j]) addParent(j); }); fam[to + x] = blend(); }
+      if (K && v){ up.forEach(function(j){ if (cells[j]) countSp(j); }); spec[to + x] = pickSp(); }
+    }
+    gen++; return true;
+  }
+  // Keep only the top row, ready to grow downward again.
+  function rewind1D(){ steps = []; cells.fill(0, N); syncAges(); gen = 0; }
+  function liveCount(){ var n = 0; for (var i = 0; i < N*R; i++) n += cells[i]; return n; }
+  function scatter(){ var n = is1D() ? N : N*R, p = is1D() ? 0.5 : rhythm ? 0.2 : 0.3; for (var i = 0; i < n; i++) cells[i] = Math.random() < p ? 1 : 0; syncAges(); }
+  function putCenter(){ var i = (is1D() ? 0 : Math.floor(R/2))*N + Math.floor(N/2); cells[i] = 1; if (K) spec[i] = brushSp; syncAges(); }
+
+  function keepStep(){
+    var now = [cells, ages, trail, gCol, spec, born, heat, fam], s = steps.length >= 200 ? steps.shift() : null;
+    if (s) now.forEach(function(a, i){ s.a[i].set(a); }); // reuse the oldest one's memory
+    else s = {a: now.map(function(a){ return a.slice(); })};
+    s.gen = gen; steps.push(s);
+  }
+  function back(){
+    if (!rhythm) stop(); // in rhythm mode the music keeps going
+    var s = steps.pop(); if (!s) return;
+    gen = s.gen; cells = s.a[0]; ages = s.a[1]; trail = s.a[2]; gCol = s.a[3]; spec = s.a[4]; born = s.a[5]; heat = s.a[6]; fam = s.a[7];
+    if (K) for (var i = 0; i < N*R; i++) if (cells[i] && !spec[i]) spec[i] = randSp(); // team colors turned on since then
+    draw();
+  }
+  function step(){
+    if (!is1D() || gen < R - 1) keepStep();
+    if (!is1D()) step2D(rule());
+    else if (!step1D(rule())){ stop(); toast('Reached the bottom. Press Play to run it again.'); }
+    draw();
+  }
+  function tick(){
+    if (!playing || document.hidden) return; // rest while the page is out of sight
+    var t = performance.now(); step();
+    if (playing) timer = setTimeout(tick, Math.max(0, 1000 / speed - (performance.now() - t)));
+  }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && playing && !rhythm){ clearTimeout(timer); tick(); } });
+  function showPlay(){
+    $('playtxt').textContent = playing ? 'Pause' : 'Play';
+    $('playicon').setAttribute('d', playing ? 'M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z' : 'M7 4.5v15l12-7.5z');
+  }
+  function start(){
+    if (playing) return;
+    if (rhythm){ startBeat(); return; }
+    if (is1D() && gen >= R - 1) rewind1D();
+    if (!liveCount() && rule().B && rule().B.indexOf(0) < 0){ toast('The field is empty. Tap it to add cells.'); return; }
+    playing = true; showPlay(); tick();
+  }
+  function stop(){ playing = false; clearTimeout(timer); showPlay(); if (head >= 0){ head = -1; draw(); } }
+
+  // ---- Rhythm mode ----
+  // A 16 by 8 field where every row is a drum. The big field is set aside in "stash" until you leave.
+  var rhythm = false, stash = null, home = null, bpm = 96, evolve = 1, head = -1, ch = 20, GUT = 74;
+  var DRUMS = ['Cymbal','Open hat','Hi-hat','Cowbell','Clap','Tom','Snare','Kick'];
+  // Chosen by search: a plain rock beat that keeps evolving for 78 measures under Life
+  var STARTER = ['.....x..........','.......x........','x.x.x.x.x.x.x.x.','..........x.....','....x...........','....x...........','....x.......x...','x.......x.......'].join('');
+  function fromStr(t){ for (var i = 0; i < N*R; i++) cells[i] = t.charAt(i) === 'x' ? 1 : 0; }
+  function beatStr(a){ return Array.from(a, function(v){ return v ? 'x' : '.'; }).join(''); }
+  function goodBeat(t){ return typeof t === 'string' && /^[x.]{128}$/.test(t); }
+  function keepHome(){ if (rhythm){ home = beatStr(cells); savePrefs(); } }
+  function loadBeat(t){ steps = []; gen = 0; trail.fill(0); fromStr(t); syncAges(); draw(); }
+  function enterRhythm(){
+    if (rhythm) return;
+    stop(); setAuto(false);
+    stash = {N: N, R: R, hex: hex, cur: cur, cells: cells, spec: spec, gen: gen};
+    if (hex){ hex = false; RULES = SQRULES; cur = 0; }
+    if (is1D()) cur = 0;
+    rhythm = true; N = 16; R = 8; allocAll();
+    if (!home) home = STARTER;
+    loadBeat(home); beatUI();
+  }
+  function leaveRhythm(){
+    if (!rhythm) return;
+    stop(); setAuto(false);
+    rhythm = false; N = stash.N; R = stash.R; allocAll();
+    cells = stash.cells; spec = stash.spec; gen = 0;
+    if (stash.hex){ hex = true; RULES = HXRULES; cur = stash.cur; } // hexagons need a hexagon rule
+    stash = null; syncAges(); beatUI();
+  }
+  function beatUI(){
+    $('beat').setAttribute('aria-checked', rhythm); $('beatopts').hidden = !rhythm; $('sizegrp').hidden = rhythm;
+    var sl = $('speed'); $('speedlab').textContent = rhythm ? 'Tempo' : 'Speed';
+    sl.min = rhythm ? 50 : 1; sl.max = rhythm ? 180 : 20; sl.value = rhythm ? bpm : speed;
+    showRule(); showPicks(); layout();
+  }
+
+  var ac = null, out, noise, nextT = 0, col16 = 0, bars = 0, seen = [];
+  function audioOn(){
+    if (!ac){
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      out = ac.createDynamicsCompressor(); var g = ac.createGain(); g.gain.value = 0.6; g.connect(out); out.connect(ac.destination); out = g;
+      noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state !== 'running') ac.resume();
+  }
+  function env(t, vol, len){ var g = ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + len); g.connect(out); return g; }
+  function tone(t, type, f0, f1, vol, len){ var o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len * 0.6); o.connect(env(t, vol, len)); o.start(t); o.stop(t + len); }
+  function hiss(t, kind, freq, vol, len){ var n = ac.createBufferSource(), f = ac.createBiquadFilter(); n.buffer = noise; n.loop = true; f.type = kind; f.frequency.value = freq; n.connect(f); f.connect(env(t, vol, len)); n.start(t, Math.random() * 0.5); n.stop(t + len); }
+  var HIT = [
+    function(t, v){ hiss(t, 'highpass', 5000, 0.35*v, 1); },
+    function(t, v){ hiss(t, 'highpass', 7000, 0.35*v, 0.32); },
+    function(t, v){ hiss(t, 'highpass', 8000, 0.35*v, 0.06); },
+    function(t, v){ tone(t, 'square', 562, 560, 0.12*v, 0.22); tone(t, 'square', 847, 845, 0.1*v, 0.16); },
+    function(t, v){ [0, 0.012, 0.024].forEach(function(d){ hiss(t + d, 'bandpass', 1300, 0.8*v, d ? 0.14 : 0.03); }); },
+    function(t, v){ tone(t, 'sine', 190, 95, 0.7*v, 0.32); },
+    function(t, v){ hiss(t, 'highpass', 1500, 0.5*v, 0.17); tone(t, 'triangle', 210, 160, 0.5*v, 0.12); },
+    function(t, v){ tone(t, 'sine', 150, 45, 1*v, 0.36); }
+  ];
+  function startBeat(){
+    try{ audioOn(); }catch(_){ toast('This browser cannot play sound.'); return; }
+    playing = true; showPlay(); nextT = ac.currentTime + 0.08; col16 = 0; bars = 0; seen = [];
+    beatTick(); requestAnimationFrame(beatLook);
+  }
+  // Sounds are lined up slightly ahead of time, so the beat stays steady even when the phone is busy drawing.
+  function beatTick(){
+    if (!playing || !rhythm) return;
+    if (nextT < ac.currentTime - 0.2) nextT = ac.currentTime + 0.05;
+    while (nextT < ac.currentTime + 0.12){
+      if (!col16 && seen.on){ bars++; if (evolve && bars % evolve === 0) evolveBeat(); }
+      seen.on = true;
+      for (var y = 0; y < R; y++) if (cells[y*N + col16]) HIT[y](nextT, col16 % 4 ? 0.7 : 1);
+      seen.push([nextT + (ac.outputLatency || 0), col16]);
+      nextT += 15 / bpm; col16 = (col16 + 1) % 16;
+    }
+    timer = setTimeout(beatTick, 25);
+  }
+  function beatLook(){
+    if (!playing || !rhythm) return;
+    var h = head; while (seen.length && seen[0][0] <= ac.currentTime) h = seen.shift()[1];
+    if (h !== head){ head = h; render(); }
+    requestAnimationFrame(beatLook);
+  }
+  // Start over from your beat when it dies out, or after four measures of a loop that no longer changes.
+  var lately = [], stuck = 0, moved = false;
+  function evolveBeat(){
+    keepStep(); lately = lately.concat(beatStr(cells)).slice(-2); step2D(rule());
+    var dead = !liveCount();
+    if (lately.indexOf(beatStr(cells)) >= 0) stuck++; else { stuck = 0; moved = true; }
+    if (home.indexOf('x') < 0 || !(dead || (stuck >= 4 && moved))) return;
+    fromStr(home); trail.fill(0); syncAges(); lately = []; stuck = 0; moved = false;
+    toast(dead ? 'The beat died out, so yours starts over.' : 'The beat got stuck in a loop, so yours starts over.');
+  }
+  // Bring a dead field back: your beat in rhythm mode, random cells otherwise.
+  function revive(){ if (rhythm && home.indexOf('x') >= 0){ fromStr(home); syncAges(); } else scatter(); }
+
+  var toastT;
+  function toast(t){ var e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ e.classList.remove('show'); }, 2600); }
+
+  // ---- Drawing cells with tap or drag ----
+  var painting = false, paintVal = 1, strokeFam = 0, lastPt = null;
+  function cellAt(px, py){
+    if (rhythm){ var bx = Math.floor((px - GUT) / cs), by = Math.floor(py / ch); return bx < 0 || by < 0 || bx >= N || by >= R ? null : by*N + bx; }
+    if (!hex){ var x = Math.floor(px / cs), y = Math.floor(py / cs); return x < 0 || y < 0 || x >= N || y >= R ? null : y*N + x; }
+    var ry = Math.round((py - hs) / (1.5 * hs)), best = null, bd = hs * hs * 1.1;
+    for (var yy = Math.max(0, ry - 1); yy <= Math.min(R - 1, ry + 1); yy++){
+      var rx = Math.round(px / hw - 0.5 - (yy & 1) * 0.5);
+      for (var xx = Math.max(0, rx - 1); xx <= Math.min(N - 1, rx + 1); xx++){
+        var dx = px - hw * (xx + 0.5 + (yy & 1) * 0.5), dy = py - (hs + 1.5 * hs * yy), d2 = dx*dx + dy*dy;
+        if (d2 <= bd){ bd = d2; best = yy*N + xx; }
+      }
+    }
+    return best;
+  }
+  function paintCell(i, first){
+    if (i === null) return;
+    if (is1D()) i %= N;
+    if (first) paintVal = K ? (cells[i] && spec[i] === brushSp ? 0 : brushSp) : (cells[i] ? 0 : 1);
+    if (first) strokeFam = rnd(256);
+    cells[i] = ages[i] = paintVal ? 1 : 0; trail[i] = 0; born[i] = gen; heat[i] = 0; fam[i] = strokeFam;
+    if (paintVal) spec[i] = K ? paintVal : (spec[i] || 1);
+  }
+  function paint(e, first){
+    var b = cv.getBoundingClientRect(), p = [e.clientX - b.left, e.clientY - b.top];
+    if (first){ if (is1D() && gen > 0) rewind1D(); paintCell(cellAt(p[0], p[1]), true); }
+    else { // fill in the cells between two finger positions, so quick strokes have no gaps
+      var n = Math.max(1, Math.ceil(Math.hypot(p[0]-lastPt[0], p[1]-lastPt[1]) / ((hex ? hw : cs) / 2)));
+      for (var k = 1; k <= n; k++) paintCell(cellAt(lastPt[0] + (p[0]-lastPt[0])*k/n, lastPt[1] + (p[1]-lastPt[1])*k/n), false);
+    }
+    lastPt = p; draw();
+  }
+  cv.addEventListener('pointerdown', function(e){
+    if (!e.isPrimary || e.button) return;
+    painting = true; try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+    paint(e, true); e.preventDefault();
+  });
+  cv.addEventListener('pointermove', function(e){ if (painting && e.isPrimary) paint(e, false); });
+  ['pointerup','pointercancel'].forEach(function(t){ cv.addEventListener(t, function(e){ if (e.isPrimary && painting){ painting = false; keepHome(); } }); });
+
+  // ---- Rule codes ----
+  var KNOWN = {'B3/S23':'Life','B36/S23':'HighLife','B2/S':'Seeds','B3678/S34678':'Day and Night','B3/S12345':'Maze','B1357/S1357':'Replicator','B2/S34H':'Hex Life','B1/S0123456H':'Snowflake','B2/SH':'Hex Seeds','B135/S135H':'Hex Replicator'};
+  function sorted(a){ return a.slice().sort(function(x, y){ return x - y; }); }
+  function ruleCode(r){
+    var A = ALLN(), nb = nbOf(r), code = 'B' + sorted(r.B).join('') + '/S' + sorted(r.S).join('');
+    if (nb.length !== A.length) code += '/N' + A.map(function(p){ return nb.some(function(q){ return same(p, q); }) ? '1' : '0'; }).join('');
+    return code + (hex ? 'H' : '');
+  }
+  function parseCode(t){
+    var m = /^\s*B([0-8]*)\s*\/\s*S([0-8]*)(?:\s*\/\s*N([01]{6}|[01]{8}))?\s*(H)?\s*$/i.exec(t || '');
+    if (!m) return null;
+    var h = !!m[4] || !!(m[3] && m[3].length === 6), A = h ? ALL6 : ALL8;
+    if (m[3] && m[3].length !== A.length) return null;
+    var nums = function(s){ return Array.from(new Set(s)).map(Number).filter(function(v){ return v <= A.length; }); };
+    var nb = m[3] ? A.filter(function(p, i){ return m[3].charAt(i) === '1'; }) : A.slice();
+    return nb.length ? {B: nums(m[1]), S: nums(m[2]), nb: nb, hex: h} : null;
+  }
+
+  // ---- Changing rules (everything here works mid-run) ----
+  var past = [];
+  function remember(){
+    var c = customRule();
+    past.push({hex: hex, cur: cur, c: {nb: c.nb.slice(), B: c.B.slice(), S: c.S.slice()}});
+    if (past.length > 100) past.shift();
+    $('undo').disabled = false;
+  }
+  function setCustom(c, v){ c.nb = v.nb.slice(); c.B = v.B.slice(); c.S = v.S.slice(); }
+  // Move to the custom slot, carrying the current rule over so it can be tweaked.
+  function ensureCustom(){
+    var r = rule(); if (r.custom) return;
+    if (r.type === 'life') setCustom(customRule(), {nb: nbOf(r), B: r.B, S: r.S}); else rewind1D();
+    cur = RULES.indexOf(customRule());
+  }
+  function changed(reseed){
+    if (reseed && playing && !liveCount()) revive(); // a dead field would make Dice and Mutate look broken
+    showRule(); draw();
+  }
+  function tog(a, v){ var i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); }
+  function some(n, from, to){ var pool = [], out = []; for (var q = from; q <= to; q++) pool.push(q); while (out.length < n && pool.length) out.push(pool.splice(rnd(pool.length), 1)[0]); return out; }
+  function rollDice(){
+    remember(); ensureCustom();
+    var c = customRule(), A = ALLN();
+    c.nb = some(hex ? 2 + rnd(5) : 3 + rnd(6), 0, A.length - 1).map(function(i){ return A[i]; });
+    c.B = some(1 + rnd(2), 1, c.nb.length); c.S = some(rnd(4), 1, c.nb.length);
+    changed(true);
+  }
+  function toggleNb(c, p){
+    var at = c.nb.findIndex(function(q){ return same(p, q); });
+    if (at < 0) c.nb.push(p); else if (c.nb.length > 1) c.nb.splice(at, 1); else return false;
+    return true;
+  }
+  function copyRule(r){ return {nb: nbOf(r).slice(), B: r.B.slice(), S: r.S.slice()}; }
+  // One small random change that always leaves the rule different.
+  function mutant(r){
+    var c = copyRule(r), before = ruleCode(c);
+    do {
+      var q = Math.random(), len = c.nb.length;
+      if (q < 0.3) toggleNb(c, ALLN()[rnd(ALLN().length)]);
+      else if (q < 0.65) tog(c.B, 1 + rnd(len));
+      else tog(c.S, rnd(len + 1));
+    } while (ruleCode(c) === before);
+    return c;
+  }
+  function mutateRule(){ remember(); ensureCustom(); setCustom(customRule(), mutant(customRule())); changed(true); }
+
+  // ---- Breeding: the parent in the middle, eight mutated children around it, all from the same cells ----
+  var M = 40, breeding = false, brood = [], batches = [], bseed = null, btimer = null, wild = 1, blut = [];
+  function miniStep(m){
+    var o = m.offs, nx = new Uint8Array(M*M), n = 0;
+    for (var y = 0; y < M; y++) for (var x = 0; x < M; x++){
+      var c = 0, i = y*M + x, d = o[hex ? y & 1 : 0];
+      for (var k = 0; k < d.length; k++) c += m.c[((y + d[k][1] + M) % M)*M + (x + d[k][0] + M) % M];
+      if ((m.c[i] ? m.S : m.B)[c]){ nx[i] = 1; n++; m.a[i] = m.c[i] ? Math.min(m.a[i] + 1, 64) : 1; }
+    }
+    m.c = nx; m.n = n; m.t++;
+  }
+  function reset(m){ m.c = bseed.slice(); m.a = new Uint8Array(M*M).fill(1); m.t = 0; }
+  function mini(r){
+    var m = {r: r, B: [], S: [], offs: [r.nb.map(conv(0)), r.nb.map(conv(1))]};
+    r.B.forEach(function(v){ m.B[v] = 1; }); r.S.forEach(function(v){ m.S[v] = 1; });
+    reset(m); return m;
+  }
+  // Skip children that die or fill the whole field right away.
+  function lively(r){ var m = mini(r); for (var i = 0; i < 30; i++){ miniStep(m); if (!m.n || m.n > M*M*0.95) return false; } return true; }
+  function litter(parent){
+    bseed = new Uint8Array(M*M);
+    for (var y = 12; y < 28; y++) for (var x = 12; x < 28; x++) bseed[y*M + x] = Math.random() < 0.35 ? 1 : 0;
+    var out9 = [], used = [ruleCode(parent)], tries = 0;
+    while (out9.length < 8){
+      var c = parent; for (var k = wild === 1 ? 1 + rnd(2) : 4 + rnd(3); k > 0; k--) c = mutant(c);
+      var code = ruleCode(c); tries++;
+      if (tries < 300 && (used.indexOf(code) >= 0 || (tries < 60 && !lively(c)))) continue;
+      used.push(code); out9.push(c);
+    }
+    out9.splice(4, 0, parent); return out9;
+  }
+  function showBatch(){
+    var b = batches[batches.length - 1]; bseed = b.seed; brood = b.rules.map(mini);
+    brood.forEach(function(m, i){ $('brood').children[i].setAttribute('aria-label', (i === 4 ? 'Parent, ' : 'Child, ') + ruleCode(m.r)); });
+    var code = ruleCode(b.rules[4]); $('breedcode').textContent = 'Batch ' + batches.length + ', parent ' + (KNOWN[code] ? KNOWN[code] + ' (' + code + ')' : code);
+    $('bPrev').disabled = batches.length < 2; $('bPrev').style.opacity = batches.length < 2 ? .4 : '';
+    drawBrood();
+  }
+  function addBatch(parent){ var rules = litter(parent); batches.push({rules: rules, seed: bseed}); if (batches.length > 60) batches.shift(); showBatch(); }
+  function drawBrood(){
+    brood.forEach(function(m, i){
+      var c = $('brood').children[i].firstChild, g = c.getContext('2d'), q = 6;
+      g.fillStyle = rgbs(bgRGB()); g.fillRect(0, 0, c.width, c.height);
+      for (var y = 0; y < M; y++) for (var x = 0; x < M; x++) if (m.c[y*M + x]){ g.fillStyle = blut[m.a[y*M + x] - 1]; g.fillRect(x*q + (hex && y & 1 ? q/2 : 0), y*q, q, q); }
+    });
+  }
+  function breedTick(){
+    if (document.hidden) return;
+    brood.forEach(function(m){ miniStep(m); if (!m.n || m.t > 300) reset(m); });
+    drawBrood();
+  }
+  function openBreed(){
+    stop(); setAuto(false); breeding = true;
+    blut = []; for (var a = 0; a < 64; a++) blut.push(LUT.live[ageSpot(a + 1)]);
+    batches = []; addBatch(copyRule(rule().type === 'life' ? rule() : RULES[0]));
+    showWild(); $('app').classList.add('breeding'); btimer = setInterval(breedTick, 110); $('bRun').focus({preventScroll: true});
+  }
+  function closeBreed(){ breeding = false; clearInterval(btimer); $('app').classList.remove('breeding'); brood = []; }
+  function showWild(){ press($('bLittle'), wild === 1); press($('bLot'), wild === 2); }
+  function saveCode(code){
+    if (favs.indexOf(code) >= 0){ toast('Already saved'); return; }
+    favs.push(code); write(FKEY, favs); showFavs(); toast('Saved ' + code);
+  }
+  for (let i = 0; i < 9; i++){
+    var bb = document.createElement('button'), bc = document.createElement('canvas'); bc.width = bc.height = M * 6; bb.appendChild(bc);
+    if (i === 4){ var tag = document.createElement('span'); tag.textContent = 'Parent'; bb.appendChild(tag); bb.className = 'par'; }
+    bb.onclick = function(){ if (brood[i]) addBatch(brood[i].r); };
+    $('brood').appendChild(bb);
+  }
+  $('breedgo').onclick = openBreed;
+  $('bNew').onclick = function(){ addBatch(brood[4].r); };
+  $('bPrev').onclick = function(){ if (batches.length > 1){ batches.pop(); showBatch(); } };
+  $('bSave').onclick = function(){ saveCode(ruleCode(brood[4].r)); };
+  $('bClose').onclick = closeBreed;
+  $('bLittle').onclick = function(){ wild = 1; showWild(); addBatch(brood[4].r); };
+  $('bLot').onclick = function(){ wild = 2; showWild(); addBatch(brood[4].r); };
+  $('bRun').onclick = function(){
+    var r = brood[4].r; closeBreed();
+    if (ruleCode(r) !== (rule().type === 'life' ? ruleCode(rule()) : '')){
+      remember(); if (is1D()){ rewind1D(); cells.fill(0); }
+      setCustom(customRule(), r); cur = RULES.indexOf(customRule());
+    }
+    if (liveCount() < 12) revive();
+    showRule(); draw(); start();
+  };
+
+  var autoT = null;
+  function setAuto(on){
+    clearInterval(autoT); autoT = null;
+    if (on){ if (!liveCount()) revive(); start(); autoT = setInterval(function(){ if (playing) mutateRule(); }, 3000); }
+    $('auto').setAttribute('aria-pressed', on);
+  }
+  function undo(){
+    var p = past.pop(); $('undo').disabled = !past.length; if (!p) return;
+    setAuto(false);
+    if (p.hex !== hex) setMode(p.hex);
+    setCustom(customRule(), p.c); goRule(p.cur);
+  }
+  // Switch to rule number i without stopping the run.
+  function goRule(i){
+    if (rhythm && RULES[i].type === 'elem') leaveRhythm(); // one-row rules need the big field
+    var was1 = is1D(); cur = i;
+    if (is1D()){
+      rewind1D(); setAuto(false);
+      if (!liveCount()) putCenter();
+    } else if (was1){ gen = 0; steps = []; }
+    changed(false);
+  }
+  function setMode(h){
+    if (h === hex) return;
+    if (rhythm){ leaveRhythm(); if (h === hex) return; }
+    var wasCustom = !!rule().custom;
+    hex = h; RULES = hex ? HXRULES : SQRULES;
+    cur = wasCustom ? RULES.indexOf(customRule()) : 0; gen = 0;
+    remap(N, hex ? hexRows(N) : N, false);
+    showRule();
+  }
+  function remap(nN, nR, one){
+    var oc = cells, os = spec, oN = N, oR = R;
+    N = nN; R = nR; allocAll();
+    var ox = Math.floor((N - oN) / 2), oy = Math.floor((R - oR) / 2);
+    if (hex) oy = Math.floor((R - oR) / 4) * 2; // keep row parity so hex shapes stay intact
+    for (var y = 0; y < (one ? 1 : oR); y++) for (var x = 0; x < oN; x++){
+      if (!oc[y*oN + x]) continue;
+      var tx = x + ox, ty = one ? 0 : y + oy;
+      if (tx >= 0 && tx < N && ty >= 0 && ty < R){ cells[ty*N + tx] = 1; spec[ty*N + tx] = os[y*oN + x]; }
+    }
+    syncAges(); if (one) gen = 0;
+    layout();
+  }
+
+  // ---- Showing the rule ----
+  function list(a){ a = sorted(a); return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' or ' + a[a.length-1]; }
+  function describe(r){
+    if (r.type === 'elem') return r.desc + ' Tap the top row to change where it starts.';
+    var n = nbOf(r).length;
+    return (r.desc ? r.desc + ' ' : '') + (r.B.length ? 'A cell turns on with ' + list(r.B) + ' of its ' + n + ' neighbors on' : 'No cell ever turns on')
+      + (r.S.length ? ', and stays on with ' + list(r.S) + '.' : r.B.length ? ', and never stays on.' : '.');
+  }
+  var nbBtns = [], shapeShown = null, HEXNAMES = ['Right','Upper right','Upper left','Left','Lower left','Lower right'];
+  var SQNAMES = ['Upper left','Up','Upper right','Left','Right','Lower left','Down','Lower right'];
+  function press(b, on){ b.setAttribute('aria-pressed', !!on); }
+  function button(text, fn){ var b = document.createElement('button'); b.textContent = text; b.onclick = fn; return b; }
+  function editRule(fn){ return function(){ remember(); ensureCustom(); if (fn(customRule()) === false) toast('Keep at least one neighbor.'); changed(false); }; }
+  function buildEditor(){
+    shapeShown = hex; nbBtns = [];
+    var g = $('nbgrid'), A = ALLN(), names = hex ? HEXNAMES : SQNAMES;
+    g.innerHTML = ''; g.className = hex ? 'hexnb' : 'nb';
+    (hex ? [2,1,3,null,0,4,5] : [0,1,2,3,null,4,5,6,7]).forEach(function(i){
+      var b;
+      if (i === null){ b = document.createElement('i'); b.textContent = 'cell'; }
+      else { b = button('', editRule(function(c){ return toggleNb(c, A[i]); })); b.setAttribute('aria-label', names[i]); nbBtns.push([b, A[i]]); }
+      g.appendChild(b);
+    });
+    [['birth','B'],['survive','S']].forEach(function(d){
+      var box = $(d[0]); box.innerHTML = '';
+      for (let k = 0; k <= A.length; k++) box.appendChild(button(k, editRule(function(c){ tog(c[d[1]], k); })));
+    });
+  }
+  function showRule(){
+    var r = rule(), sel = $('rule');
+    if (shapeShown !== hex){
+      sel.innerHTML = '';
+      RULES.forEach(function(q, i){ var o = document.createElement('option'); o.value = i; o.textContent = q.label; sel.appendChild(o); });
+      buildEditor();
+    }
+    sel.value = cur; $('desc').textContent = describe(r);
+    press($('tabSq'), !hex); press($('tabHex'), hex);
+    var life = r.type === 'life'; $('edit').hidden = !life; $('fav').disabled = !life; $('fav').style.opacity = life ? '' : .4;
+    Array.from(sel.options).forEach(function(o, i){ o.disabled = rhythm && RULES[i].type === 'elem'; });
+    if (document.activeElement !== $('code')) $('code').value = life ? ruleCode(r) : '';
+    if (!life) return;
+    nbBtns.forEach(function(b){ press(b[0], nbOf(r).some(function(q){ return same(q, b[1]); })); });
+    [['birth',r.B],['survive',r.S]].forEach(function(d){
+      Array.from($(d[0]).children).forEach(function(b, k){ press(b, d[1].indexOf(k) >= 0); b.className = k > nbOf(r).length ? 'dim' : ''; });
+    });
+  }
+
+  // ---- Display and size choices ----
+  var MODES = [
+    ['age','Age','New cells start at the first color and change the longer they live.'],
+    ['rings','Birth time','Cells keep the color of the moment they were born, so growth leaves rings. Try it with the hexagon rule Snowflake, starting from one center cell.'],
+    ['family','Family','Newborn cells blend the colors of their parents, and every line you draw starts a new family.'],
+    ['crowd','Crowding','Color shows how many neighbors a cell has right now, so edges and centers stand apart.'],
+    ['heat','Activity','Busy spots that keep flipping move through the palette, and calm spots return to the first color.'],
+    ['place','Distance','Color spreads out from the center of the field.'],
+    ['teams','Teams','Teams compete for space: a newborn joins the most common team around it.']
+  ];
+  var picks = {};
+  function choices(id, opts, get, set, deco){
+    picks[id] = opts.map(function(o){ var b = button(o[1], function(){ set(o[0]); showPicks(); savePrefs(); }); if (deco) deco(b, o[0]); $(id).appendChild(b); return function(){ press(b, get() === o[0]); }; });
+  }
+  function showPicks(){ for (var k in picks) picks[k].forEach(function(f){ f(); }); }
+  function setTeams(k){
+    var k0 = K; K = look.k = k; if (k) lastK = k;
+    if (K) for (var i = 0; i < N*R; i++){
+      if (!k0) spec[i] = cells[i] ? randSp() : 1;
+      else if (spec[i] > K) spec[i] = (spec[i] - 1) % K + 1;
+    }
+    if (brushSp > K) brushSp = 1;
+  }
+  function setMode2(m){ look.mode = m; setTeams(m === 'teams' ? lastK : 0); showLook(); }
+  // Redraw everything that depends on the color settings.
+  function showLook(){
+    buildLUT(); showBrush();
+    Array.from($('pals').children).forEach(function(b){
+      var name = b.dataset.p, st = stops(name), g = st.map(rgbs); if (g.length < 2) g.push(rgbs(mixc(st[0], bgRGB(), .5)));
+      b.firstChild.style.background = 'linear-gradient(90deg,' + g.join(',') + ')'; press(b, name === look.pal);
+    });
+    $('mixer').hidden = look.pal !== 'custom';
+    Array.from($('mix').children).forEach(function(e, i){ e.value = (look.mix || PALS.fire.c)[i]; });
+    $('hue').value = look.hue; $('sat').value = look.sat; $('spread').value = look.spread; $('bgpick').value = look.bg; press($('rev'), look.rev);
+    var m = look.mode;
+    $('modetip').textContent = MODES.find(function(o){ return o[0] === m; })[2];
+    $('teamgrp').hidden = m !== 'teams'; $('flowgrp').hidden = m === 'teams'; $('spreadgrp').hidden = m === 'teams' || m === 'family';
+    $('loopgrp').hidden = m !== 'age' || loops(look.pal);
+    showPicks(); draw();
+  }
+  var flowOn = false, flowAt = 0;
+  function flowTick(now){
+    if (!look.flow || K){ flowOn = false; phase = 0; draw(); return; }
+    if (now - flowAt > 55){ flowAt = now; phase = (phase - look.flow + 256) % 256; if (!breeding) render(); }
+    requestAnimationFrame(flowTick);
+  }
+  function runFlow(){ if (look.flow && !K && !flowOn){ flowOn = true; requestAnimationFrame(flowTick); } }
+  function setTrail(v){ trailLen = v; if (!v) trail.fill(0); draw(); }
+  function setSize(n){ if (n !== N) remap(n, hex ? hexRows(n) : n, is1D()); }
+  function showBrush(){
+    $('brush').hidden = $('score').hidden = !K; $('brushbtns').innerHTML = '';
+    for (let q = 1; q <= K; q++){
+      var b = button('', function(){ brushSp = q; Array.from($('brushbtns').children).forEach(function(e, i){ press(e, i + 1 === q); }); });
+      b.style.background = rgbs(SPC[q-1]); b.setAttribute('aria-label', 'Team ' + q); press(b, q === brushSp); $('brushbtns').appendChild(b);
+    }
+  }
+  Object.keys(PALS).forEach(function(name){
+    var b = button('', function(){
+      if (name === 'custom' && !look.mix){ // start from the colors on screen
+        var st = stops(look.pal), lp = loops(look.pal); look.mix = [0,1,2,3].map(function(i){ return tohex(sample(st, i / (lp ? 4 : 3), lp)); }); look.hue = 0; look.sat = 100; look.rev = false;
+      }
+      look.pal = name; showLook(); savePrefs();
+    });
+    b.dataset.p = name; b.appendChild(document.createElement('i')); b.append(PALS[name].n); $('pals').appendChild(b);
+  });
+  [0,1,2,3].forEach(function(i){
+    var e = document.createElement('input'); e.type = 'color'; e.setAttribute('aria-label', 'Color ' + (i + 1));
+    e.oninput = function(){ look.mix = (look.mix || PALS.fire.c).slice(); look.mix[i] = e.value; showLook(); }; e.onchange = savePrefs; $('mix').appendChild(e);
+  });
+  ['hue','sat','spread'].forEach(function(k){ $(k).oninput = function(){ look[k] = +this.value; showLook(); }; $(k).onchange = savePrefs; });
+  $('bgpick').oninput = function(){ look.bg = this.value; showLook(); }; $('bgpick').onchange = savePrefs;
+  $('rev').onclick = function(){ look.rev = !look.rev; showLook(); savePrefs(); };
+  $('cPal').onclick = $('cMove').onclick = function(){ var m = this.id === 'cMove'; $('movebox').hidden = !m; $('palbox').hidden = m; press($('cMove'), m); press($('cPal'), !m); };
+  $('cReset').onclick = function(){ var mine = look.mix; look = Object.assign({}, LOOK0, {mix: mine}); setTeams(0); setTrail(6); showLook(); savePrefs(); };
+  $('cSurprise').onclick = function(){
+    var names = Object.keys(PALS).filter(function(n){ return n !== 'plain' && n !== 'custom' && n !== look.pal; }), ms = MODES.filter(function(o){ return o[0] !== 'teams' && o[0] !== look.mode; });
+    Object.assign(look, {pal: names[rnd(names.length)], bg: BGS[rnd(10) < 9 ? rnd(4) : 4 + rnd(2)][0], hue: rnd(2) ? rnd(360) : 0, sat: 100, rev: !rnd(3), flow: [0,0,.7,2][rnd(4)], spread: rnd(26) - 5, loop: !!rnd(2)});
+    setMode2(ms[rnd(ms.length)][0]); runFlow(); savePrefs();
+    toast(PALS[look.pal].n + ', colored by ' + MODES.find(function(o){ return o[0] === look.mode; })[1].toLowerCase());
+  };
+  choices('bgs', BGS, function(){ return look.bg; }, function(v){ look.bg = v; showLook(); }, function(b, v){ var i = document.createElement('b'), c = document.createElement('i'); c.style.background = v; c.style.width = '18px'; i.appendChild(c); b.className = 'sw'; b.prepend(i); });
+  choices('mode', MODES, function(){ return look.mode; }, setMode2);
+  choices('teams', [[2,'2'],[3,'3'],[4,'4']], function(){ return K; }, function(k){ setTeams(k); showLook(); });
+  choices('flow', [[0,'Off'],[.7,'Slow'],[2,'Medium'],[6,'Fast']], function(){ return look.flow; }, function(v){ look.flow = v; runFlow(); });
+  choices('loop', [[false,'Stay there'],[true,'Keep changing']], function(){ return look.loop; }, function(v){ look.loop = v; showLook(); });
+  choices('trails', [[0,'Off'],[6,'Short'],[16,'Long']], function(){ return trailLen; }, setTrail);
+  choices('size', [[41,'Small, 41 wide'],[81,'Medium, 81 wide'],[121,'Large, 121 wide']], function(){ return N; }, setSize);
+  choices('evolve', [[1,'Every measure'],[2,'Every 2'],[4,'Every 4'],[0,'Never']], function(){ return evolve; }, function(v){ evolve = v; });
+
+  // ---- Favorites and remembered settings (this browser only) ----
+  function read(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(_){ return null; } }
+  function write(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(_){} }
+  var FKEY = 'ca-favorites-v1', PKEY = 'ca-prefs-v1', favs = read(FKEY);
+  if (!Array.isArray(favs)) favs = [];
+  function savePrefs(){ write(PKEY, {look: look, tr: trailLen, n: stash ? stash.N : N, sp: speed, awake: awakeWanted, bpm: bpm, ev: evolve, beat: home}); }
+  function applyCode(code){
+    var f = parseCode(code); if (!f) return false;
+    remember(); if (f.hex !== hex) setMode(f.hex);
+    if (is1D()) rewind1D();
+    setCustom(customRule(), f); cur = RULES.indexOf(customRule());
+    changed(true); return true;
+  }
+  function showFavs(){
+    var box = $('favlist'); box.innerHTML = '';
+    if (!favs.length){ var p = document.createElement('p'); p.textContent = 'Nothing saved yet. When you find a rule you like, tap Save rule on the Rule tab.'; box.appendChild(p); }
+    favs.forEach(function(code, i){
+      var row = document.createElement('div'), s = document.createElement('small'); row.className = 'fav';
+      var u = button(KNOWN[code] || code, function(){ applyCode(code); });
+      if (KNOWN[code]){ s.textContent = code; u.appendChild(s); }
+      var d = button('\u00d7', function(){ favs.splice(i, 1); write(FKEY, favs); showFavs(); });
+      d.setAttribute('aria-label', 'Remove ' + code);
+      row.appendChild(u); row.appendChild(d); box.appendChild(row);
+    });
+  }
+  $('fav').onclick = function(){ saveCode(ruleCode(rule())); };
+  $('load').onclick = function(){ $('code').blur(); toast(applyCode($('code').value) ? 'Loaded' : 'That code does not work. Try one like B3/S23.'); };
+  $('code').onkeydown = function(e){ if (e.key === 'Enter') $('load').click(); };
+  $('copy').onclick = function(){
+    var t = $('code').value, fail = function(){ $('code').select(); toast('Press and hold the code to copy it.'); };
+    if (!t){ toast('This rule has no code.'); return; }
+    try{ navigator.clipboard.writeText(t).then(function(){ toast('Copied ' + t); }, fail); }catch(_){ fail(); }
+  };
+
+  // ---- Keep the screen on ----
+  // First choice is the browser's wake lock. Where that is missing or refused (some in-app viewers do),
+  // play a tiny silent clip behind the field: phones do not sleep while a video plays.
+  var CLIP = 'data:video/mp4;base64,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IHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NSByYz1jcmYgbWJ0cmVlPTEgY3JmPTQwLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAAZZYiEP///w9FAAEEPycnJ1111111111114AEYIAcBGCAHARggBwEYIAcBGCAHAAAABUGaIPwjARggBwEYIAcBGCAHARggBwAAAAVBmkD8IwEYIAcBGCAHARggBwEYIAcAAAAFQZpg/CMBGCAHARggBwEYIAcBGCAHARggBwAAAAVBmoD8IwEYIAcBGCAHARggBwEYIAcAAAAZZYiCBv///D0UAAQafJycnXXXXXXXXXXXXgEYIAcBGCAHARggBwEYIAcAAAAFQZog/CMBGCAHARggBwEYIAcBGCAHARggBwAAAAVBmkD8IwEYIAcBGCAHARggBwEYIAcAAAAFQZpg/CMBGCAHARggBwEYIAcBGCAHAAAABUGagPwjARggBwEYIAcBGCAHARggBwEYIAcAAAAZZYiEG///8PRQABBp8nJyddddddddddddeAEYIAcBGCAHARggBwEYIAcAAAAFQZog/CMBGCAHARggBwEYIAcBGCAHAAAABUGaQPwjARggBwEYIAcBGCAHARggBwAAAAVBmmD8IwEYIAcBGCAHARggBwEYIAcBGCAHAAAABUGagPwjARggBwEYIAcBGCAHARggBwAAABlliIIG///8PRQABBp8nJyddddddddddddeARggBwEYIAcBGCAHARggBwAAAAVBmiD8IwEYIAcBGCAHARggBwEYIAcBGCAHAAAABUGaQPwjARggBwEYIAcBGCAHARggBwAAAAVBmmC8IwEYIAcBGCAHARggBwEYIAcAAAAFQZqB8IwBGCAHARggBwEYIAcBGCAHARggBw==';
+  var awakeWanted = false, lock = null, clip = null, awakeBusy = false;
+  function awakeSay(t){ $('awakemsg').textContent = t; }
+  async function holdAwake(){
+    if (!awakeWanted || awakeBusy || document.hidden || lock || (clip && !clip.paused)) return;
+    awakeBusy = true;
+    try{
+      var l = await navigator.wakeLock.request('screen');
+      if (!awakeWanted) l.release();
+      else { lock = l; l.addEventListener('release', function(){ if (lock === l) lock = null; }); awakeSay('On. Your screen will stay lit'); }
+    }catch(_){
+      if (!clip){
+        clip = document.createElement('video'); clip.src = CLIP; clip.playsInline = true; clip.setAttribute('playsinline', ''); clip.setAttribute('aria-hidden', 'true'); clip.tabIndex = -1;
+        // Jump back by hand: iPhones ignore clips that use the loop setting
+        clip.addEventListener('timeupdate', function(){ if (clip.currentTime > 2.5) clip.currentTime = Math.random(); });
+        clip.addEventListener('ended', function(){ if (awakeWanted) clip.play().catch(function(){}); });
+        $('field').prepend(clip);
+      }
+      try{ await clip.play(); if (!awakeWanted) clip.pause(); else awakeSay('On, using a silent video'); }
+      catch(e){ if (awakeWanted) awakeSay(e && e.name === 'NotAllowedError' ? 'Will turn on at your next tap' : 'This browser would not allow it'); }
+    }
+    awakeBusy = false;
+  }
+  function setAwake(on){
+    awakeWanted = on; $('awake').setAttribute('aria-checked', on);
+    if (on) holdAwake();
+    else { if (lock){ var l = lock; lock = null; l.release(); } if (clip) clip.pause(); awakeSay('Stops your phone from going dark'); }
+  }
+  $('awake').onclick = function(){ setAwake(!awakeWanted); savePrefs(); };
+  document.addEventListener('visibilitychange', holdAwake);
+  document.addEventListener('click', holdAwake);
+
+  // ---- Buttons ----
+  $('play').onclick = function(){ playing ? stop() : start(); };
+  $('step').onclick = function(){ if (!rhythm) stop(); if (is1D() && gen >= R - 1) rewind1D(); step(); };
+  $('back').onclick = back;
+  $('dice').onclick = rollDice;
+  $('mutate').onclick = mutateRule;
+  $('auto').onclick = function(){ setAuto(!autoT); };
+  $('undo').onclick = undo;
+  $('speed').oninput = function(){ if (rhythm){ bpm = +this.value; $('count').textContent = bpm + ' bpm'; } else speed = +this.value; };
+  $('beat').onclick = function(){ rhythm ? leaveRhythm() : enterRhythm(); };
+  $('mybeat').onclick = function(){ loadBeat(home); };
+  $('groove').onclick = function(){ home = STARTER; loadBeat(home); savePrefs(); };
+  document.addEventListener('visibilitychange', function(){ if (document.hidden && rhythm) stop(); });
+  $('speed').onchange = savePrefs;
+  $('rule').onchange = function(){ remember(); goRule(+this.value); };
+  $('tabSq').onclick = $('tabHex').onclick = function(){ var h = this.id === 'tabHex'; if (h !== hex){ remember(); setMode(h); } };
+  $('clear').onclick = function(){ if (!rhythm) stop(); setAuto(false); allocAll(); gen = 0; keepHome(); draw(); };
+  $('center').onclick = function(){ allocAll(); gen = 0; putCenter(); keepHome(); draw(); };
+  $('random').onclick = function(){ allocAll(); gen = 0; scatter(); keepHome(); draw(); };
+
+  // Tabs. Tapping the open tab closes the panel, which gives the field more room.
+  var tabs = Array.from($('tabs').children), tab = 0;
+  function showTab(i, shut){
+    tab = i; $('app').classList.toggle('shut', !!shut);
+    tabs.forEach(function(t, j){ t.setAttribute('aria-selected', j === i && !shut); t.tabIndex = j === i ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = j !== i; });
+  }
+  var sideBySide = matchMedia('(min-width:820px),(orientation:landscape) and (max-height:560px)');
+  tabs.forEach(function(t, i){
+    t.onclick = function(){ showTab(i, i === tab && !$('app').classList.contains('shut') && !sideBySide.matches); };
+    t.onkeydown = function(e){ var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? tabs.length - 1 : 0; if (d){ showTab((i + d) % tabs.length); tabs[tab].focus(); } };
+  });
+  sideBySide.addEventListener('change', function(){ showTab(tab); });
+  new ResizeObserver(layout).observe($('field'));
+
+  // ---- Start up ----
+  var pr = read(PKEY) || {};
+  function applyLook(d){
+    var L = d.look;
+    if (!L && d.col){ // settings saved before the color update
+      if (/^sp[234]$/.test(d.col)) L = {pal: 'primary', mode: 'teams', k: +d.col.slice(2)};
+      else if (d.col === 'mono') L = {pal: 'plain', bg: '#ffffff'};
+      else if (PALS[d.col]) L = {pal: d.col};
+    }
+    if (L){
+      var okc = function(c){ return /^#[0-9a-f]{6}$/i.test(c); }, num = function(v, a, b, z){ return typeof v === 'number' && v >= a && v <= b ? v : z; };
+      look = {pal: PALS[L.pal] ? L.pal : 'fire', mode: MODES.some(function(o){ return o[0] === L.mode; }) ? L.mode : 'age', k: 0, bg: okc(L.bg) ? L.bg : LOOK0.bg, hue: num(L.hue, 0, 360, 0), sat: num(L.sat, 0, 200, 100),
+        rev: !!L.rev, flow: num(L.flow, 0, 6, 0), spread: num(L.spread, -20, 30, 0), loop: !!L.loop, mix: Array.isArray(L.mix) && L.mix.length === 4 && L.mix.every(okc) ? L.mix : null};
+      K = look.k = look.mode === 'teams' ? num(L.k, 2, 4, 3) : 0; if (K) lastK = K;
+    }
+    if ([0,6,16].indexOf(+d.tr) >= 0) trailLen = +d.tr;
+    if (d.sp >= 1 && d.sp <= 20){ speed = +d.sp; $('speed').value = speed; }
+  }
+  if ([41,81,121].indexOf(pr.n) >= 0){ N = R = pr.n; allocAll(); }
+  applyLook(pr);
+  if (pr.bpm >= 50 && pr.bpm <= 180) bpm = +pr.bpm;
+  if ([0,1,2,4].indexOf(pr.ev) >= 0) evolve = pr.ev;
+  if (goodBeat(pr.beat)) home = pr.beat;
+  // Start with a glider so something happens right away
+  [[1,0],[2,1],[0,2],[1,2],[2,2]].forEach(function(p){ cells[(Math.floor(R/2)-1+p[1])*N + Math.floor(N/2)-1+p[0]] = 1; });
+  syncAges();
+  function refresh(){ buildLUT(); showRule(); layout(); showLook(); runFlow(); }
+  showFavs(); showTab(0); refresh();
+  if (pr.awake) setAwake(true);
+  if (document.fonts && document.fonts.load) document.fonts.load('500 13px Rubik').then(draw, function(){});
+
+  // Put everything back if the page reloads on a new version
+  var hot = window.claude && window.claude.hot, join = function(a){ return Array.prototype.join.call(a, ''); };
+  var pack = function(r){ return {nb: r.nb, B: r.B, S: r.S}; };
+  try{
+    if (hot && hot.snapshot) hot.snapshot(function(){ var f = stash || {N: N, cells: cells, spec: spec, gen: gen, hex: hex, cur: cur}; return {beat: rhythm ? beatStr(cells) : '', rule: stash && !stash.hex ? cur : f.cur, gen: f.gen, cells: join(f.cells), n: f.N, sp: join(f.spec), br: brushSp, look: look, tr: trailLen, spd: speed, play: playing && !rhythm, tab: tab, hx: f.hex, c: pack(SQC), ch: pack(HXC)}; });
+    if (hot && hot.ready) hot.ready(function(d){
+      if (!d || !d.cells) return;
+      var n = +d.n || 81, rows = d.hx ? hexRows(n) : n;
+      if (d.cells.length !== n * rows) return;
+      hex = !!d.hx; RULES = hex ? HXRULES : SQRULES; N = n; R = rows; allocAll();
+      cur = RULES[+d.rule] ? +d.rule : 0; gen = d.gen | 0;
+      applyLook({look: d.look, col: d.col, tr: d.tr, sp: d.spd});
+      if (d.c) setCustom(SQC, d.c);
+      if (d.ch) setCustom(HXC, d.ch);
+      for (var i = 0; i < N*R; i++){ cells[i] = +d.cells.charAt(i) ? 1 : 0; if (d.sp) spec[i] = +d.sp.charAt(i) || 0; }
+      brushSp = clamp(+d.br || 1, 1, K || 1);
+      syncAges(); if (d.tab) showTab(clamp(+d.tab, 0, tabs.length - 1)); refresh();
+      if (goodBeat(d.beat)){ var kept = home; home = d.beat; enterRhythm(); home = kept || home; }
+      if (d.play) start();
+    });
+  }catch(_){}
+})();
+</script>
+</body>
+</html>
